@@ -31,7 +31,7 @@ func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
 
-func run(args []string, stdin *os.File, stdout *os.File, stderr *os.File) int {
+func run(args []string, stdin, stdout, stderr *os.File) int {
 	cfg, err := config.Parse(binaryName, args, stderr)
 	if err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -85,4 +85,3 @@ func redactURL(raw string) string {
 	u.User = url.User("REDACTED")
 	return u.String()
 }
-
