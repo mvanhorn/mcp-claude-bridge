@@ -1,0 +1,19 @@
+# Build output
+/mcp-claude-bridge
+/mcp-claude-bridge.exe
+/dist/
+/bin/
+
+# Go
+*.test
+*.out
+*.prof
+coverage.out
+coverage.html
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

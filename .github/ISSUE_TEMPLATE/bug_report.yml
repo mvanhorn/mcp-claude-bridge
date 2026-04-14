@@ -1,0 +1,77 @@
+name: Bug report
+description: Report something that is broken or behaves unexpectedly.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. Please fill in as much of the template below as you can — the more context you provide, the faster this can be fixed.
+
+        **Do not report security issues here.** See [SECURITY.md](../SECURITY.md) for the private channel.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `mcp-claude-bridge --help` header line, or the release tag you downloaded.
+      placeholder: "v0.1.0 / commit hash"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go version (if building from source)
+      placeholder: "go version go1.22.x"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: |
+        Include the exact command, the Claude Desktop config snippet (with secrets redacted), and any relevant server setup.
+      placeholder: |
+        1. Start a mock MCP server at https://localhost:5183/mcp
+        2. Run: mcp-claude-bridge --url https://localhost:5183/mcp --debug
+        3. Send this JSON on stdin: {...}
+        4. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        Paste stderr output captured with `--debug`. **Scrub auth headers and tokens before pasting.**
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues for duplicates.
+          required: true
+        - label: I have redacted any secrets from logs and config snippets.
+          required: true

@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a new capability or improvement.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. This project is deliberately small — please help us decide whether your idea fits the scope by filling in the sections below.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the user-visible problem. Avoid jumping straight to a solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should the bridge do differently? New flag? New behavior? Different default?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you tried working around it? What did you try? Why didn't it work?
+  - type: dropdown
+    id: compat
+    attributes:
+      label: Backwards compatibility
+      options:
+        - Fully backwards compatible
+        - Behind a new flag (opt-in)
+        - Breaking change
+    validations:
+      required: true
+  - type: textarea
+    id: extras
+    attributes:
+      label: Additional context
+      description: Links to MCP spec sections, upstream server docs, related projects, etc.

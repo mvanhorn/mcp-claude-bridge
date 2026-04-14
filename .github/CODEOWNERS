@@ -1,0 +1,15 @@
+# CODEOWNERS for mcp-claude-bridge
+#
+# Every file is owned by the project maintainer by default. GitHub will
+# automatically request a review from the listed owners whenever a pull
+# request touches a file they own. See:
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+*                       @LennardGeissler
+
+# Security-sensitive surface area — always request a review from the maintainer.
+/SECURITY.md            @LennardGeissler
+/.github/               @LennardGeissler
+/internal/bridge/       @LennardGeissler
+/internal/sse/          @LennardGeissler
+/internal/stdio/        @LennardGeissler
